@@ -200,7 +200,7 @@ private struct JungleRouteControlView: View {
     private var panel: JungleRouteControlPanel?
 
     func update(store: JungleRouteStore, gameMode: String, minimapFrame: CGRect?, game: GameSurface?) {
-        guard !store.sessionCompleted, gameMode.uppercased() == "CLASSIC",
+        guard store.enabled, !store.sessionCompleted, gameMode.uppercased() == "CLASSIC",
               let game, game.foreground else { hide(); return }
         let panel = self.panel ?? makePanel(store: store)
         let minimap = game.minimapBounds(normalized: minimapFrame)

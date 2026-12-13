@@ -9,14 +9,14 @@
   <a href="https://loeraw.github.io/Wexi-LoL/"><img src="https://img.shields.io/badge/Website-Wexi%20LoL-6D28D9" alt="Wexi LoL website"></a>
   <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-13%2B-000000?logo=apple" alt="macOS 13+"></a>
   <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5.9-F05138?logo=swift&amp;logoColor=white" alt="Swift 5.9"></a>
-  <a href="https://github.com/Loeraw/Wexi-LoL/releases/tag/v0.6.2"><img src="https://img.shields.io/badge/release-v0.6.2-D26A3A" alt="Release v0.6.2"></a>
+  <a href="https://github.com/Loeraw/Wexi-LoL/releases/tag/v0.6.3"><img src="https://img.shields.io/badge/release-v0.6.3-D26A3A" alt="Release v0.6.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License"></a>
 </p>
 
 ## 下载 / Download
 
 <p align="center">
-  <a href="https://github.com/Loeraw/Wexi-LoL/releases/download/v0.6.2/Wexi.LoL-0.6.2.dmg">
+  <a href="https://github.com/Loeraw/Wexi-LoL/releases/download/v0.6.3/Wexi.LoL-0.6.3.dmg">
     <img src="https://img.shields.io/badge/DOWNLOAD-LATEST-D2A53A?style=for-the-badge&amp;labelColor=555555" alt="Download latest Wexi LoL DMG">
   </a>
 </p>
@@ -64,7 +64,7 @@ Wexi LoL is a native macOS companion overlay for League of Legends. It provides 
 | 布局编辑器 | 预览并分别拖动、缩放五类 Overlay，独立调整透明度，按游戏窗口分辨率保存或恢复默认布局 | Preview, move, resize, and adjust opacity for five overlay groups, with layouts saved per game-window resolution |
 | 排位赛前分析 | Loading 界面汇总双方平均胜率、近期胜场和常用英雄匹配，并显示技能优先级与两条出装分支 | Ranked loading screen summarizes team win rates, recent form, comfort picks, skill priority, and two build paths |
 | 个人赛后复盘 | 仅在本机记录自己的 KDA、补刀、视野与时长，显示最近十局趋势；可选择使用自己的兼容 OpenAI API 生成 AI 建议，密钥存入 macOS Keychain | Locally records only your KDA, CS, vision, and duration, shows a ten-game trend, and can optionally generate advice with your own OpenAI-compatible API; the key is stored in macOS Keychain |
-| 打野路线 | 游戏内面板可开关路线并选择蓝/红起手、全清、三级抓人或反向入侵；路线按阵营与小地图尺寸自适应，并在首轮刷野完成后自动收起 | Use the in-game panel to toggle the route and choose Blue/Red start, full clear, level-three gank, or reverse invade; routes adapt to team and minimap size and close after the first clear |
+| 打野路线 | 在设置中开启后，游戏内面板可选择蓝/红起手、全清、三级抓人或反向入侵。关闭开关会同时隐藏路线和面板，可回到设置重新开启。路线会适配阵营与小地图尺寸，并在首轮刷野完成后自动收起 | Enable jungle routes in Settings, then use the in-game panel to choose a Blue or Red start, full clear, level-three gank, or reverse invade. Turning the feature off hides both the route and the panel. You can turn it back on in Settings. Routes adapt to team and minimap size and close after the first clear. |
 | 选人自动配置 | 可选地在排位或普通大乱斗选人阶段应用对应模式的 OP.GG 推荐符文和召唤师技能；只维护一个 Wexi LoL 符文页并保留后续手动修改 | Optionally applies mode-specific OP.GG runes and summoner spells during Ranked or regular ARAM champ select; maintains one Wexi LoL rune page and preserves later manual changes |
 | 多语言界面与识别 | Wexi 界面可选择 12 种语言；游戏客户端语言可独立选择 15 种，并加载对应 OP.GG 海克斯名称与 Vision OCR | Choose from 12 Wexi interface languages and independently select one of 15 game-client languages for localized OP.GG augment names and Vision OCR |
 

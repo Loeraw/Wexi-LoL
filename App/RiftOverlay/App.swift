@@ -36,7 +36,7 @@ final class ControlWindow: NSWindow {}
     private var updateTimer: Timer?
     private var lastDiagnosticWrite = Date.distantPast
     private var displayedVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.6.2"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.6.3"
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -183,6 +183,12 @@ final class ControlWindow: NSWindow {}
             "overlayOpacity": model.opacity,
             "objectiveMode": objectiveTimers.mode,
             "objectiveTimerCount": objectiveTimers.rows.count,
+            "jungleRouteEnabled": jungleRoute.enabled,
+            "jungleRouteChoice": jungleRoute.route.rawValue,
+            "jungleRouteCompleted": jungleRoute.sessionCompleted,
+            "jungleRouteLevel": objectiveTimers.activeLevel,
+            "jungleRouteGameTime": objectiveTimers.currentGameTime.map { String(format: "%.0f", $0) } ?? "unavailable",
+            "minimapDetected": recognition.minimapFrame != nil,
             "playerScoutStatus": lobbyScout.status,
             "playerCount": lobbyScout.rows.count,
             "loadedPlayerProfiles": lobbyScout.loadedProfileCount,

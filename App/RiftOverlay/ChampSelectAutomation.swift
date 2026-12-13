@@ -306,7 +306,7 @@ private struct LeagueChampionSummary: Decodable {
     private nonisolated static func fetch(_ url: URL) async throws -> GuidePage {
         var request = URLRequest(url: url)
         request.timeoutInterval = 15
-        request.setValue("WexiLoL/0.6.2", forHTTPHeaderField: "User-Agent")
+        request.setValue("WexiLoL/0.6.3", forHTTPHeaderField: "User-Agent")
         request.setValue("en-US,en;q=0.9", forHTTPHeaderField: "Accept-Language")
         let configuration = URLSessionConfiguration.ephemeral
         configuration.httpShouldSetCookies = false

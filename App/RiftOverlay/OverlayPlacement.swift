@@ -21,7 +21,9 @@ import AppKit
             let frame = CGRect(x: cgRect.minX, y: top - cgRect.maxY, width: cgRect.width, height: cgRect.height)
             return (frame, item[kCGWindowLayer as String] as? Int ?? 0, pid)
         }
-        guard let selected = surfaces.max(by: { $0.0.width * $0.0.height < $1.0.width * $1.0.height }) else { return nil }
+        let foregroundSurfaces = surfaces.filter { $0.2 == frontPID }
+        let candidates = foregroundSurfaces.isEmpty ? surfaces : foregroundSurfaces
+        guard let selected = candidates.max(by: { $0.0.width * $0.0.height < $1.0.width * $1.0.height }) else { return nil }
         return GameSurface(frame: selected.0, layer: selected.1, foreground: frontPID == selected.2)
     }
 

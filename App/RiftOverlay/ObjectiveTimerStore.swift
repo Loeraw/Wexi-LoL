@@ -18,6 +18,7 @@ import RiftCore
     private var sampledGameTime: Double?
     private var sampledAt = Date.distantPast
     private var events: [LiveGameEvent] = []
+    private var eventsSampledAt = Date.distantPast
     private var playerTeams: [String: String] = [:]
     private var relicDeadlines: [Int: Double] = [:]
     private var pendingRelicReadings: [HealthRelicTimerReading]?
@@ -65,7 +66,11 @@ import RiftCore
         }
         let next: [ObjectiveCountdown]
         if mode == "CLASSIC" {
-            next = ObjectiveTimerEngine.rift(gameTime: now, events: events, playerTeams: playerTeams)
+            if Date().timeIntervalSince(eventsSampledAt) < 4 {
+                next = ObjectiveTimerEngine.rift(gameTime: now, events: events, playerTeams: playerTeams)
+            } else {
+                next = []
+            }
         } else if isAram {
             relicDeadlines = relicDeadlines.filter { $0.value > now }
             next = ObjectiveTimerEngine.aram(gameTime: now, relicDeadlines: relicDeadlines)
@@ -123,6 +128,9 @@ import RiftCore
             guard !Task.isCancelled else { return }
             let incomingMode = state.game.gameMode.uppercased()
             if incomingMode != mode || (sampledGameTime.map { state.game.gameTime + 5 < $0 } ?? false) {
+                activeTeam = ""
+                events = []
+                eventsSampledAt = .distantPast
                 relicDeadlines = [:]
                 pendingRelicReadings = nil
                 pendingRelicConfirmations = 0
@@ -133,7 +141,10 @@ import RiftCore
             activeLevel = state.activeLevel
             sampledGameTime = state.game.gameTime
             sampledAt = Date()
-            events = state.events
+            if let incomingEvents = state.events {
+                events = incomingEvents
+                eventsSampledAt = sampledAt
+            }
             playerTeams = state.playerTeams
             if mode == "CLASSIC" {
                 setStatus("史诗野怪使用 Riot 对局事件自动计时。")
@@ -161,6 +172,7 @@ import RiftCore
         sampledGameTime = nil
         sampledAt = .distantPast
         events = []
+        eventsSampledAt = .distantPast
         playerTeams = [:]
         relicDeadlines = [:]
         pendingRelicReadings = nil
